@@ -10,6 +10,7 @@
   <meta property="og:title" content="The Greenville Network | GVRP" />
   <meta property="og:description" content="Realistic Greenville roleplay sessions, active L.E.O / Fire / EMS, custom DMV plate lookups, and daily hosts. Join today!" />
   <meta property="og:image" content="https://i.ibb.co/S4pyM4BJ/TGVNW.gif" />
+  <meta property="og:url" content="https://tornadoredwolf.github.io/greenvillenetwork/" />
   <meta name="theme-color" content="#FF6600" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -43,7 +44,6 @@
       line-height: 1.6;
     }
 
-    /* Navbar */
     nav {
       position: sticky;
       top: 0;
@@ -99,14 +99,12 @@
       box-shadow: 0 0 16px var(--accent-glow);
     }
 
-    /* Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
-    /* Hero */
     .hero {
       padding: 4.5rem 0 3.5rem;
       text-align: center;
@@ -184,24 +182,20 @@
     }
 
     .hero-banner {
-    max-width: 860px;
-    margin: 0 auto;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 30px var(--accent-glow);
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 30px var(--accent-glow);
     }
-
 
     .hero-banner img,
     .hero-banner video {
-    width: 100%;
-    display: block;
-    pointer-events: none;
+      width: 100%;
+      display: block;
+      pointer-events: none;
     }
 
-
-
-    /* Section Headings */
     section {
       padding: 4rem 0;
       border-top: 1px solid var(--border);
@@ -224,7 +218,6 @@
       margin: 0 auto;
     }
 
-    /* Cards Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -262,7 +255,6 @@
       font-size: 0.95rem;
     }
 
-    /* How to Join Steps */
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -296,7 +288,6 @@
       font-size: 0.92rem;
     }
 
-    /* Rules List */
     .rules-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -326,9 +317,9 @@
       border-radius: 6px;
       height: fit-content;
       font-size: 0.85rem;
+      white-space: nowrap;
     }
 
-    /* Live Discord Widget */
     .widget-wrap {
       display: flex;
       flex-direction: column;
@@ -336,13 +327,6 @@
       gap: 1rem;
     }
 
-    .widget-wrap iframe {
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      max-width: 100%;
-    }
-
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 1.5rem;
@@ -365,7 +349,6 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav>
     <a href="#" class="nav-brand">🚗 <span>THE GREENVILLE NETWORK</span></a>
     <div class="nav-links">
@@ -374,62 +357,47 @@
       <a href="#how-to-join">How to Join</a>
       <a href="#rules">Rules</a>
       <a href="#live-discord">Live Server</a>
-      <a href="https://discord.gg/7ypb3Z4G6A" target="_blank" class="nav-cta">Join Discord</a>
+      <a href="https://discord.gg/Semv2bgQt9" target="_blank" class="nav-cta">Join Discord</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="container">
-      <div class="badge">● SERVING REALISTIC ROLEPLAYS SINCE NOVEMBER 2026</div>
-      <h1>Welcome to <span>The Greenville Network</span></h1>
-      <p>
-        Experience organized, realistic Greenville roleplay sessions backed by active staff, a custom 24/7 DMV &amp; session bot, emergency services, and daily community cruises.
-      </p>
+  <header class="hero container">
+    <div class="badge">● SERVING REALISTIC ROLEPLAYS SINCE NOVEMBER 2026</div>
+    <h1>Welcome to <span>The Greenville Network</span></h1>
+    <p>Experience organized, realistic Greenville roleplay sessions backed by active staff, a custom 24/7 DMV &amp; session bot, emergency services, and daily community cruises.</p>
+    <div class="hero-buttons">
+      <a href="https://discord.gg/Semv2bgQt9" target="_blank" class="btn btn-primary">🚀 Join Main Discord Server</a>
+      <a href="https://discord.gg/4E2EqunDW9" target="_blank" class="btn btn-secondary">🎫 Open Support / Ticket Server</a>
+    </div>
+    <div class="hero-banner">
+      <video src="banner.mp4" autoplay loop muted playsinline disablepictureinpicture></video>
+    </div>
+  </header>
 
-      <div class="hero-buttons">
-        <a href="https://discord.gg/7ypb3Z4G6A" target="_blank" class="btn btn-primary">
-          🚀 Join Main Discord Server
-        </a>
-        <a href="https://discord.gg/4E2EqunDW9" target="_blank" class="btn btn-secondary">
-          🎫 Open Support / Ticket Server
-        </a>
-      </div>
-
-      <div class="hero-banner">
-        <video src="banner.mp4" autoplay loop muted playsinline disablepictureinpicture></video>
-      </div>
-
-
-  <!-- Server Features -->
   <section id="features">
     <div class="container">
       <div class="section-header">
         <h2>Built for Serious &amp; Fun Roleplay</h2>
         <p>Custom automation and dedicated moderation keep every session smooth from startup to over.</p>
       </div>
-
       <div class="grid">
         <div class="card">
-          <span class="card-icon">🤖</span>
+          <div class="card-icon">🤖</div>
           <h3>Custom 24/7 Network Bot</h3>
           <p>Automated session startups, gated Early Access code buttons, live host leaderboards, and instant DMV plate lookups.</p>
         </div>
-
         <div class="card">
-          <span class="card-icon">🚘</span>
+          <div class="card-icon">🚘</div>
           <h3>DMV Plate &amp; Garage System</h3>
           <p>Register your vehicles and custom vanity plates in Discord so L.E.O and checkpoint staff can verify your specs live.</p>
         </div>
-
         <div class="card">
-          <span class="card-icon">⚡</span>
+          <div class="card-icon">⚡</div>
           <h3>Early Access Perks</h3>
           <p>Server Boosters, Content Creators, and Public Service members get early entry before public session releases.</p>
         </div>
-
         <div class="card">
-          <span class="card-icon">🏁</span>
+          <div class="card-icon">🏁</div>
           <h3>Car Meets &amp; Cruises</h3>
           <p>Weekly themed car meets, spec ratings, highway cruises, and community clip showcases.</p>
         </div>
@@ -437,29 +405,25 @@
     </div>
   </section>
 
-  <!-- Departments -->
   <section id="departments">
     <div class="container">
       <div class="section-header">
         <h2>Active Public Service Departments</h2>
         <p>Apply in our Support Server to join our emergency response teams and unlock Early Access.</p>
       </div>
-
       <div class="grid">
         <div class="card">
-          <span class="card-icon">🚓</span>
+          <div class="card-icon">🚓</div>
           <h3>Law Enforcement (L.E.O)</h3>
           <p>Patrol Greenville highways, run live DMV plate lookups, assist with startup checkpoints, and enforce traffic laws.</p>
         </div>
-
         <div class="card">
-          <span class="card-icon">🚒</span>
+          <div class="card-icon">🚒</div>
           <h3>Fire Department</h3>
           <p>Respond to vehicle collisions, structure fires, and hazardous roadway scenes with coordinated apparatus staging.</p>
         </div>
-
         <div class="card">
-          <span class="card-icon">🚑</span>
+          <div class="card-icon">🚑</div>
           <h3>Emergency Medical (E.M.S)</h3>
           <p>Provide realistic triage, medical stabilization, and emergency hospital transport during active sessions.</p>
         </div>
@@ -467,33 +431,28 @@
     </div>
   </section>
 
-  <!-- How to Join -->
   <section id="how-to-join">
     <div class="container">
       <div class="section-header">
         <h2>How to Join a Session</h2>
         <p>Get verified and into our private Greenville server in under two minutes.</p>
       </div>
-
       <div class="steps">
         <div class="step">
           <div class="step-num">Step 01</div>
           <h3>Join &amp; Read Rules</h3>
           <p>Hop into our Discord server and review <strong>#rules</strong> and <strong>#banned-vehicles</strong>.</p>
         </div>
-
         <div class="step">
           <div class="step-num">Step 02</div>
           <h3>Verify Your Roblox</h3>
           <p>Complete Bloxlink verification in <strong>#verify</strong> to unlock all session and DMV channels.</p>
         </div>
-
         <div class="step">
           <div class="step-num">Step 03</div>
           <h3>Register Your Ride</h3>
           <p>Post your vehicle details and license plate in <strong>#vehicle-registration</strong>.</p>
         </div>
-
         <div class="step">
           <div class="step-num">Step 04</div>
           <h3>Grab the Session Code</h3>
@@ -503,38 +462,41 @@
     </div>
   </section>
 
-  <!-- Core Rules -->
   <section id="rules">
     <div class="container">
       <div class="section-header">
         <h2>Core Session Rules</h2>
         <p>Simple guidelines that keep roleplay fair and enjoyable for everyone.</p>
       </div>
-
       <div class="rules-box">
         <div class="rule-item">
-          <span class="rule-tag">RULE 1</span>
+          <div class="rule-tag">RULE 1</div>
           <div><strong>No FRP, RDM, or VDM:</strong> Drive realistically, respect posted FRP speed limits, and never randomly ram or troll players.</div>
         </div>
         <div class="rule-item">
-          <span class="rule-tag">RULE 2</span>
+          <div class="rule-tag">RULE 2</div>
           <div><strong>Obey Peacetime Status:</strong> Strict Peacetime applies during Startup and Early Access until the Host runs <code>/release</code>.</div>
         </div>
         <div class="rule-item">
-          <span class="rule-tag">RULE 3</span>
+          <div class="rule-tag">RULE 3</div>
           <div><strong>No Banned Vehicles:</strong> Always check <strong>#banned-vehicles</strong> before spawning a car into a session.</div>
         </div>
         <div class="rule-item">
-          <span class="rule-tag">RULE 4</span>
+          <div class="rule-tag">RULE 4</div>
           <div><strong>Never Leak Session Codes:</strong> Sharing private server codes outside our Discord results in an immediate ban.</div>
         </div>
       </div>
     </div>
   </section>
 
+  <section id="live-discord">
+    <div class="container">
+      <div class="section-header">
+        <h2>Live Community Status</h2>
+        <p>See who is online right now and jump straight into the conversation.</p>
+      </div>
       <div class="widget-wrap">
         <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
-          <!-- Header -->
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
             <div>
               <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
@@ -543,108 +505,62 @@
             <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
           </div>
 
-          <!-- Total & Online Member Stats -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
             <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">Total Members</div>
-              <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">—</div>
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Total Members</div>
+              <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">11</div>
             </div>
             <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">Online Now</div>
-              <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● —</div>
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Online Now</div>
+              <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● 9</div>
             </div>
           </div>
 
-          <!-- Active Voice Channels -->
-          <div id="voice-channels-box" style="margin-bottom: 1rem; display: none;">
-            <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.45rem;">🔊 Voice Channels</div>
-            <div id="voice-channels-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem;"></div>
-          </div>
-
-          <!-- Online Members List -->
           <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
           <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
-            Loading live server data...
+            Loading online members...
           </div>
 
-          <!-- Join Button -->
-          <a id="widget-join-btn" href="https://discord.gg" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
+          <a href="https://discord.gg/Semv2bgQt9" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
         </div>
       </div>
-
-<div class="widget-wrap">
-  <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
-      <div>
-        <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
-        <span style="font-size: 0.82rem; color: #9ca3af;">Official GVRP Community Hub</span>
-      </div>
-      <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
     </div>
+  </section>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
-      <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-        <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Total Members</div>
-        <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">11</div>
-      </div>
-      <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-        <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Online Now</div>
-        <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● 9</div>
-      </div>
-    </div>
-
-    <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
-    <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
-      Syncing live members...
-    </div>
-
-    <a href="https://discord.gg" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
-  </div>
-</div>
-
-<script>
-  async function loadDiscordLive() {
-    try {
-      const invRes = await fetch("https://allorigins.win" + encodeURIComponent("https://discord.com"));
-      const inv = await invRes.json();
-      if (inv.approximate_member_count) document.getElementById("total-members-count").textContent = inv.approximate_member_count;
-      if (inv.approximate_presence_count) document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
-    } catch (e) {}
-
-    try {
-      const wRes = await fetch("https://allorigins.win" + encodeURIComponent("https://discord.com"));
-      const data = await wRes.json();
-      if (typeof data.presence_count === "number") document.getElementById("online-members-count").textContent = "● " + data.presence_count;
-      const list = document.getElementById("member-list");
-      list.innerHTML = "";
-      (data.members || []).slice(0, 15).forEach(m => {
-        const pill = document.createElement("span");
-        pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
-        pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
-        list.appendChild(pill);
-      });
-    } catch (e) {
-      document.getElementById("member-list").textContent = "Active daily sessions — click below to join!";
-    }
-  }
-  loadDiscordLive();
-</script>
-        
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      <p>
-        <strong>The Greenville Network</strong> &bull; Serving Roleplays Since November 2026
-      </p>
-      <p style="margin-top: 0.4rem;">
-        <a href="https://discord.gg/7ypb3Z4G6A" target="_blank">Main Discord</a> &bull;
-        <a href="https://discord.gg/4E2EqunDW9" target="_blank">Support Server</a>
-      </p>
-      <p style="margin-top: 0.75rem; font-size: 0.8rem;">
-        Not affiliated with Roblox Corporation or Greenville, Wisconsin developers.
-      </p>
-    </div>
+    <p><strong>The Greenville Network</strong> &bull; Serving Roleplays Since November 2026</p>
+    <p style="margin-top: 0.4rem;">
+      <a href="https://discord.gg/Semv2bgQt9" target="_blank">Main Discord</a> &bull;
+      <a href="https://discord.gg/4E2EqunDW9" target="_blank">Support Server</a>
+    </p>
+    <p style="margin-top: 0.75rem; font-size: 0.8rem;">Not affiliated with Roblox Corporation or Greenville, Wisconsin developers.</p>
   </footer>
 
+  <script>
+    fetch("https://discord.com/api/v9/invites/Semv2bgQt9?with_counts=true")
+      .then(r => r.json())
+      .then(inv => {
+        if (inv.approximate_member_count) document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+        if (inv.approximate_presence_count) document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
+      })
+      .catch(() => {});
+
+    fetch("https://discord.com/api/guilds/1567315033011261551/widget.json")
+      .then(r => r.json())
+      .then(data => {
+        if (typeof data.presence_count === "number") document.getElementById("online-members-count").textContent = "● " + data.presence_count;
+        const list = document.getElementById("member-list");
+        list.innerHTML = "";
+        (data.members || []).slice(0, 15).forEach(m => {
+          const pill = document.createElement("span");
+          pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
+          pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
+          list.appendChild(pill);
+        });
+      })
+      .catch(() => {
+        document.getElementById("member-list").textContent = "Active daily GVRP sessions — click below to join!";
+      });
+  </script>
 </body>
 </html>
