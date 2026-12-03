@@ -542,8 +542,40 @@
 
       <div class="widget-wrap">
         <!-- Replace YOUR_SERVER_ID_HERE with your Discord Server ID (Enable Server Settings -> Widget first) -->
-<iframe src="https://discord.com/widget?id=1567315033011261551&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+      <div class="widget-wrap">
+        <div id="custom-discord-card" style="width: 100%; max-width: 440px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.6rem; box-shadow: 0 0 28px rgba(255,102,0,0.28); text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <strong style="font-size: 1.15rem; color: #fff;">🚗 The Greenville Network</strong>
+            <span id="online-badge" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">● Loading...</span>
+          </div>
+          <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; color: #9ca3af; font-size: 0.9rem;">
+            Fetching live online members...
+          </div>
+          <a id="widget-join-btn" href="https://discord.gg" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join Server Now</a>
+        </div>
+      </div>
 
+      <script>
+        fetch("https://discord.com")
+          .then(r => r.json())
+          .then(data => {
+            document.getElementById("online-badge").textContent = `● ${data.presence_count} Online`;
+            if (data.instant_invite) document.getElementById("widget-join-btn").href = data.instant_invite;
+            const list = document.getElementById("member-list");
+            list.innerHTML = "";
+            (data.members || []).slice(0, 12).forEach(m => {
+              const pill = document.createElement("span");
+              pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.82rem;color:#f3f4f6;";
+              pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
+              list.appendChild(pill);
+            });
+          })
+          .catch(() => {
+            document.getElementById("online-badge").textContent = "● Active Community";
+            document.getElementById("member-list").textContent = "Click below to join our Discord server!";
+          });
+      </script>
+        
   <!-- Footer -->
   <footer>
     <div class="container">
