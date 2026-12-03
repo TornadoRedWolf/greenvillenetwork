@@ -573,16 +573,62 @@
       </div>
 
 <div class="widget-wrap">
-  <iframe
-    src="https://discord.com"
-    width="380"
-    height="500"
-    allowtransparency="true"
-    frameborder="0"
-    style="border: 2px solid #ff6600; border-radius: 16px; box-shadow: 0 0 28px rgba(255, 102, 0, 0.28);"
-    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
-  </iframe>
+  <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
+      <div>
+        <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
+        <span style="font-size: 0.82rem; color: #9ca3af;">Official GVRP Community Hub</span>
+      </div>
+      <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+      <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+        <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Total Members</div>
+        <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">11</div>
+      </div>
+      <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+        <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Online Now</div>
+        <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● 9</div>
+      </div>
+    </div>
+
+    <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
+    <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
+      Syncing live members...
+    </div>
+
+    <a href="https://discord.gg" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
+  </div>
 </div>
+
+<script>
+  async function loadDiscordLive() {
+    try {
+      const invRes = await fetch("https://allorigins.win" + encodeURIComponent("https://discord.com"));
+      const inv = await invRes.json();
+      if (inv.approximate_member_count) document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+      if (inv.approximate_presence_count) document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
+    } catch (e) {}
+
+    try {
+      const wRes = await fetch("https://allorigins.win" + encodeURIComponent("https://discord.com"));
+      const data = await wRes.json();
+      if (typeof data.presence_count === "number") document.getElementById("online-members-count").textContent = "● " + data.presence_count;
+      const list = document.getElementById("member-list");
+      list.innerHTML = "";
+      (data.members || []).slice(0, 15).forEach(m => {
+        const pill = document.createElement("span");
+        pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
+        pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
+        list.appendChild(pill);
+      });
+    } catch (e) {
+      document.getElementById("member-list").textContent = "Active daily sessions — click below to join!";
+    }
+  }
+  loadDiscordLive();
+</script>
         
   <!-- Footer -->
   <footer>
