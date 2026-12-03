@@ -563,11 +563,18 @@
       });
   </script>
 
-<!-- Secret Low Quality YMCA Easter Egg Modal -->
+<!-- Secret GrogTV Rally Easter Egg Modal -->
 <div id="ymca-modal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1.5rem;">
-  <div style="background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.5rem; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 0 36px rgba(255, 102, 0, 0.45);">
-    <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; color: #ff6600; text-transform: uppercase; margin-bottom: 0.65rem;">🕺 Secret Found</div>
-    <video id="ymca-video" src="YMCA Low Quality.mp4" loop playsinline style="width: 100%; border-radius: 12px; border: 1px solid #242836; margin-bottom: 1rem;"></video>
+  <div style="background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.5rem; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 0 36px rgba(255, 102, 0, 0.45);">
+    <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; color: #ff6600; text-transform: uppercase; margin-bottom: 0.65rem;">🇬🇧 WE DO EHT — Secret Found</div>
+
+    <!-- Part 1 / Part 2 Switcher -->
+    <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.85rem;">
+      <button id="grog-part1-btn" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem; border: none; cursor: pointer;">Part 1 (0:40)</button>
+      <button id="grog-part2-btn" class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer;">Part 2: The Sequel (0:39)</button>
+    </div>
+
+    <video id="ymca-video" src="grogtv1.mp4" controls playsinline style="width: 100%; border-radius: 12px; border: 1px solid #242836; margin-bottom: 1rem;"></video>
     <button id="ymca-close" class="btn btn-primary" style="width: 100%; justify-content: center; border: none; cursor: pointer;">Back to Greenville</button>
   </div>
 </div>
@@ -577,6 +584,19 @@
   const ymcaModal = document.getElementById("ymca-modal");
   const ymcaVideo = document.getElementById("ymca-video");
   const ymcaClose = document.getElementById("ymca-close");
+  const part1Btn = document.getElementById("grog-part1-btn");
+  const part2Btn = document.getElementById("grog-part2-btn");
+
+  function switchGrogPart(srcFile, activeBtn, inactiveBtn) {
+    ymcaVideo.pause();
+    ymcaVideo.src = srcFile;
+    ymcaVideo.load();
+    ymcaVideo.play();
+    activeBtn.className = "btn btn-primary";
+    activeBtn.style.border = "none";
+    inactiveBtn.className = "btn btn-secondary";
+    inactiveBtn.style.border = "1px solid #242836";
+  }
 
   function closeYmca() {
     ymcaModal.style.display = "none";
@@ -589,6 +609,8 @@
       ymcaModal.style.display = "flex";
       ymcaVideo.play();
     });
+    part1Btn.addEventListener("click", () => switchGrogPart("grogtv1.mp4", part1Btn, part2Btn));
+    part2Btn.addEventListener("click", () => switchGrogPart("grogtv2.mp4", part2Btn, part1Btn));
     ymcaClose.addEventListener("click", closeYmca);
     ymcaModal.addEventListener("click", (e) => {
       if (e.target === ymcaModal) closeYmca();
