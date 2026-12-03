@@ -532,24 +532,14 @@
     </div>
   </section>
 
-  <!-- Live Discord Widget -->
-  <section id="live-discord">
-    <div class="container">
-      <div class="section-header">
-        <h2>Live Community Status</h2>
-        <p>See who is online right now and jump straight into the conversation.</p>
-      </div>
-
       <div class="widget-wrap">
-        <!-- Replace YOUR_SERVER_ID_HERE with your Discord Server ID (Enable Server Settings -> Widget first) -->
-      <div class="widget-wrap">
-        <div id="custom-discord-card" style="width: 100%; max-width: 440px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.6rem; box-shadow: 0 0 28px rgba(255,102,0,0.28); text-align: left;">
+        <div style="width: 100%; max-width: 440px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.6rem; box-shadow: 0 0 28px rgba(255, 102, 0, 0.28); text-align: left;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <strong style="font-size: 1.15rem; color: #fff;">🚗 The Greenville Network</strong>
-            <span id="online-badge" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">● Loading...</span>
+            <strong style="font-size: 1.15rem; color: #ffffff;">🚗 The Greenville Network</strong>
+            <span id="online-badge" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">● Loading...</span>
           </div>
           <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; color: #9ca3af; font-size: 0.9rem;">
-            Fetching live online members...
+            Loading online members...
           </div>
           <a id="widget-join-btn" href="https://discord.gg/7ypb3Z4G6A" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join Server Now</a>
         </div>
@@ -557,10 +547,12 @@
 
       <script>
         fetch("https://discord.com")
-          .then(r => r.json())
+          .then(res => res.json())
           .then(data => {
             document.getElementById("online-badge").textContent = `● ${data.presence_count} Online`;
-            if (data.instant_invite) document.getElementById("widget-join-btn").href = data.instant_invite;
+            if (data.instant_invite) {
+              document.getElementById("widget-join-btn").href = data.instant_invite;
+            }
             const list = document.getElementById("member-list");
             list.innerHTML = "";
             (data.members || []).slice(0, 12).forEach(m => {
@@ -572,7 +564,7 @@
           })
           .catch(() => {
             document.getElementById("online-badge").textContent = "● Active Community";
-            document.getElementById("member-list").textContent = "Click below to join our Discord server!";
+            document.getElementById("member-list").textContent = "Click below to join The Greenville Network on Discord!";
           });
       </script>
         
