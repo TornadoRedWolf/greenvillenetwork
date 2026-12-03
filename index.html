@@ -574,25 +574,23 @@
 
       <script>
         const GUILD_ID = "1567315033011261551";
-        const INVITE_CODE = ""; // Paste just the code after discord.gg/
+        const INVITE_CODE = "Semv2bgQt9";
 
-        // Fetch Total Member Count + Server Name from Public Invite API
-        if (INVITE_CODE && INVITE_CODE !== "7ypb3Z4G6A") {
-          fetch(`https://discord.com{INVITE_CODE}?with_counts=true`)
-            .then(r => r.json())
-            .then(inv => {
-              if (inv.approximate_member_count) {
-                document.getElementById("total-members-count").textContent = inv.approximate_member_count;
-              }
-              if (inv.approximate_presence_count) {
-                document.getElementById("online-members-count").textContent = `● ${inv.approximate_presence_count}`;
-              }
-            })
-            .catch(() => {});
-        }
+        // Fetch live Total Members count
+        fetch(`https://corsproxy.io{encodeURIComponent(`https://discord.com{INVITE_CODE}?with_counts=true`)}`)
+          .then(r => r.json())
+          .then(inv => {
+            if (inv.approximate_member_count) {
+              document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+            }
+            if (inv.approximate_presence_count) {
+              document.getElementById("online-members-count").textContent = `● ${inv.approximate_presence_count}`;
+            }
+          })
+          .catch(() => {});
 
-        // Fetch Live Online Members + Voice Channels from Widget API
-        fetch(`https://discord.com{GUILD_ID}/widget.json`)
+        // Fetch live Online Members & Voice Channels from widget.json
+        fetch(`https://corsproxy.io{encodeURIComponent(`https://discord.com{GUILD_ID}/widget.json`)}`)
           .then(r => r.json())
           .then(data => {
             if (data.name) {
@@ -601,11 +599,6 @@
             if (typeof data.presence_count === "number") {
               document.getElementById("online-members-count").textContent = `● ${data.presence_count}`;
             }
-            if (data.instant_invite && INVITE_CODE === "7ypb3Z4G6A") {
-              document.getElementById("widget-join-btn").href = data.instant_invite;
-            }
-
-            // Voice channels
             if (data.channels && data.channels.length > 0) {
               document.getElementById("voice-channels-box").style.display = "block";
               const vcList = document.getElementById("voice-channels-list");
@@ -618,7 +611,6 @@
               });
             }
 
-            // Online member pills
             const list = document.getElementById("member-list");
             list.innerHTML = "";
             const members = (data.members || []).slice(0, 15);
