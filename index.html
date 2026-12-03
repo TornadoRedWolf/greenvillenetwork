@@ -533,38 +533,109 @@
   </section>
 
       <div class="widget-wrap">
-        <div style="width: 100%; max-width: 440px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.6rem; box-shadow: 0 0 28px rgba(255, 102, 0, 0.28); text-align: left;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <strong style="font-size: 1.15rem; color: #ffffff;">🚗 The Greenville Network</strong>
-            <span id="online-badge" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">● Loading...</span>
+        <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
+          <!-- Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
+            <div>
+              <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
+              <span style="font-size: 0.82rem; color: #9ca3af;">Official GVRP Community Hub</span>
+            </div>
+            <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
           </div>
-          <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; color: #9ca3af; font-size: 0.9rem;">
-            Loading online members...
+
+          <!-- Total & Online Member Stats -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">Total Members</div>
+              <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">—</div>
+            </div>
+            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">Online Now</div>
+              <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● —</div>
+            </div>
           </div>
-          <a id="widget-join-btn" href="https://discord.gg/7ypb3Z4G6A" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join Server Now</a>
+
+          <!-- Active Voice Channels -->
+          <div id="voice-channels-box" style="margin-bottom: 1rem; display: none;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.45rem;">🔊 Voice Channels</div>
+            <div id="voice-channels-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem;"></div>
+          </div>
+
+          <!-- Online Members List -->
+          <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
+          <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
+            Loading live server data...
+          </div>
+
+          <!-- Join Button -->
+          <a id="widget-join-btn" href="https://discord.gg" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
         </div>
       </div>
 
       <script>
-        fetch("https://discord.com")
-          .then(res => res.json())
+        const GUILD_ID = "1567315033011261551";
+        const INVITE_CODE = ""; // Paste just the code after discord.gg/
+
+        // Fetch Total Member Count + Server Name from Public Invite API
+        if (INVITE_CODE && INVITE_CODE !== "7ypb3Z4G6A") {
+          fetch(`https://discord.com{INVITE_CODE}?with_counts=true`)
+            .then(r => r.json())
+            .then(inv => {
+              if (inv.approximate_member_count) {
+                document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+              }
+              if (inv.approximate_presence_count) {
+                document.getElementById("online-members-count").textContent = `● ${inv.approximate_presence_count}`;
+              }
+            })
+            .catch(() => {});
+        }
+
+        // Fetch Live Online Members + Voice Channels from Widget API
+        fetch(`https://discord.com{GUILD_ID}/widget.json`)
+          .then(r => r.json())
           .then(data => {
-            document.getElementById("online-badge").textContent = `● ${data.presence_count} Online`;
-            if (data.instant_invite) {
+            if (data.name) {
+              document.getElementById("discord-server-name").textContent = `🚗 ${data.name}`;
+            }
+            if (typeof data.presence_count === "number") {
+              document.getElementById("online-members-count").textContent = `● ${data.presence_count}`;
+            }
+            if (data.instant_invite && INVITE_CODE === "7ypb3Z4G6A") {
               document.getElementById("widget-join-btn").href = data.instant_invite;
             }
+
+            // Voice channels
+            if (data.channels && data.channels.length > 0) {
+              document.getElementById("voice-channels-box").style.display = "block";
+              const vcList = document.getElementById("voice-channels-list");
+              vcList.innerHTML = "";
+              data.channels.forEach(ch => {
+                const tag = document.createElement("span");
+                tag.style.cssText = "background:#191c26;border:1px solid #242836;color:#f3f4f6;padding:4px 10px;border-radius:8px;font-size:0.8rem;";
+                tag.textContent = `🔊 ${ch.name}`;
+                vcList.appendChild(tag);
+              });
+            }
+
+            // Online member pills
             const list = document.getElementById("member-list");
             list.innerHTML = "";
-            (data.members || []).slice(0, 12).forEach(m => {
-              const pill = document.createElement("span");
-              pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.82rem;color:#f3f4f6;";
-              pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
-              list.appendChild(pill);
-            });
+            const members = (data.members || []).slice(0, 15);
+            if (members.length === 0) {
+              list.textContent = "Server is quiet right now — hop in and say hi!";
+            } else {
+              members.forEach(m => {
+                const pill = document.createElement("span");
+                pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
+                const gameText = m.game && m.game.name ? ` • ${m.game.name}` : "";
+                pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}<span style="color:#ff6600;font-size:0.74rem;">${gameText}</span>`;
+                list.appendChild(pill);
+              });
+            }
           })
           .catch(() => {
-            document.getElementById("online-badge").textContent = "● Active Community";
-            document.getElementById("member-list").textContent = "Click below to join The Greenville Network on Discord!";
+            document.getElementById("member-list").textContent = "Click below to join our Discord server!";
           });
       </script>
         
