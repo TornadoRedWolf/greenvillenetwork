@@ -362,7 +362,7 @@
   </nav>
 
   <header class="hero container">
-    <div class="badge">● SERVING REALISTIC ROLEPLAYS SINCE NOVEMBER 2026</div>
+    <div class="badge">● SERVING REALISTIC ROLEPLAYS SINCE NOVEMBER <span id="grog-trigger" title="oi." style="cursor: pointer; text-decoration: underline dotted rgba(255, 102, 0, 0.55);">2026</span></div>
     <h1>Welcome to <span>The Greenville Network</span></h1>
     <p>Experience organized, realistic Greenville roleplay sessions backed by active staff, a custom 24/7 DMV &amp; session bot, emergency services, and daily community cruises.</p>
     <div class="hero-buttons">
@@ -562,5 +562,38 @@
         document.getElementById("member-list").textContent = "Active daily GVRP sessions — click below to join!";
       });
   </script>
+
+<!-- Secret Low Quality YMCA Easter Egg Modal -->
+<div id="ymca-modal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1.5rem;">
+  <div style="background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.5rem; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 0 36px rgba(255, 102, 0, 0.45);">
+    <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; color: #ff6600; text-transform: uppercase; margin-bottom: 0.65rem;">🕺 Secret Found</div>
+    <video id="ymca-video" src="YMCA Low Quality.mp4" loop playsinline style="width: 100%; border-radius: 12px; border: 1px solid #242836; margin-bottom: 1rem;"></video>
+    <button id="ymca-close" class="btn btn-primary" style="width: 100%; justify-content: center; border: none; cursor: pointer;">Back to Greenville</button>
+  </div>
+</div>
+
+<script>
+  const ymcaTrigger = document.getElementById("ymca-trigger");
+  const ymcaModal = document.getElementById("ymca-modal");
+  const ymcaVideo = document.getElementById("ymca-video");
+  const ymcaClose = document.getElementById("ymca-close");
+
+  function closeYmca() {
+    ymcaModal.style.display = "none";
+    ymcaVideo.pause();
+    ymcaVideo.currentTime = 0;
+  }
+
+  if (ymcaTrigger && ymcaModal && ymcaVideo && ymcaClose) {
+    ymcaTrigger.addEventListener("click", () => {
+      ymcaModal.style.display = "flex";
+      ymcaVideo.play();
+    });
+    ymcaClose.addEventListener("click", closeYmca);
+    ymcaModal.addEventListener("click", (e) => {
+      if (e.target === ymcaModal) closeYmca();
+    });
+  }
+</script>
 </body>
 </html>
