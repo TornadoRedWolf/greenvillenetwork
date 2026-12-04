@@ -587,39 +587,106 @@
     </div>
   </section>
 
-  <section id="live-discord">
+  <section id="system-status">
     <div class="container">
       <div class="section-header">
-        <h2>Live Community Status</h2>
-        <p>See who is online right now and jump straight into the conversation.</p>
+        <h2>System &amp; Service Status</h2>
+        <p>Live operational status for our website, 24/7 Discord bot, and session infrastructure.</p>
       </div>
-      <div class="widget-wrap">
-        <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
-            <div>
-              <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
-              <span style="font-size: 0.82rem; color: #9ca3af;">Official GVRP Community Hub</span>
-            </div>
-            <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
+      <div class="rules-box">
+        <div class="rule-item" style="justify-content: space-between; align-items: center;">
+          <div>
+            <strong>🌐 Official Website</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">tornadoredwolf.github.io/greenvillenetwork</div>
           </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
-            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Total Members</div>
-              <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">11</div>
-            </div>
-            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
-              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Online Now</div>
-              <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● 9</div>
-            </div>
+          <span id="status-website" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">● ONLINE</span>
+        </div>
+        <div class="rule-item" style="justify-content: space-between; align-items: center;">
+          <div>
+            <strong>🤖 The Greenville Network Bot</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">24/7 Session &amp; DMV Automation</div>
           </div>
-
-          <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
-          <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
-            Loading online members...
+          <span id="status-bot" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">● CHECKING...</span>
+        </div>
+        <div class="rule-item" style="justify-content: space-between; align-items: center;">
+          <div>
+            <strong>🚘 DMV Plate &amp; Registration System</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Live #vehicle-registration Lookup</div>
           </div>
+          <span id="status-dmv" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">● ONLINE</span>
+        </div>
+        <div class="rule-item" style="justify-content: space-between; align-items: center;">
+          <div>
+            <strong>🚗 Roblox Private Server</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Greenville, WI Roleplay Instance</div>
+          </div>
+          <span id="status-roblox" style="background: rgba(46, 204, 113, 0.16); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">● READY</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <a href="https://discord.gg/Semv2bgQt9" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
+  <section id="banned-vehicles">
+    <div class="container">
+      <div class="section-header">
+        <h2>FRP Speeds &amp; Banned Vehicles</h2>
+        <p>Check speed limits and search restricted vehicles before spawning into a session.</p>
+      </div>
+
+      <div class="grid" style="margin-bottom: 1.75rem;">
+        <div class="card" style="border-left: 4px solid #ff6600;">
+          <h3>🛑 Strict Peacetime</h3>
+          <p>Max Speed: <strong>65 MPH</strong> &bull; No chases, no drifting, no reckless overtaking.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #2ecc71;">
+          <h3>🟢 Normal Peacetime</h3>
+          <p>Max Speed: <strong>75 MPH</strong> (Highway) / <strong>45 MPH</strong> (Town) &bull; Realistic driving only.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #e74c3c;">
+          <h3>🔥 Peacetime Off</h3>
+          <p>Max Speed: <strong>110 MPH</strong> &bull; Controlled pursuits &amp; highway pulls allowed (no VDM).</p>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <input
+          type="text"
+          id="banned-search"
+          placeholder="🔍 Search banned vehicles (e.g., Bugatti, Koenigsegg, Monster Truck, Unmarked)..."
+          style="width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: #0b0c10; color: #f3f4f6; font-size: 0.95rem; margin-bottom: 1rem; outline: none;"
+        />
+        <div id="banned-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Builds &amp; Car Meets</h2>
+        <p>Highlights from our community cruises, meets, and #spec-ratings.</p>
+      </div>
+      <div class="grid">
+        <div class="card" style="padding: 1rem;">
+          <div style="background: #191c26; border: 1px dashed #ff6600; border-radius: 10px; height: 180px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 0.85rem; text-align: center; padding: 1rem;">
+            📸 Drop your best meet screenshot here (<code>meet1.png</code>)
+          </div>
+          <h3>Midnight Highway Cruise</h3>
+          <p>Clean single-file night run through Greenville.</p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <div style="background: #191c26; border: 1px dashed #ff6600; border-radius: 10px; height: 180px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 0.85rem; text-align: center; padding: 1rem;">
+            📸 Drop your L.E.O / Fire / EMS scene here (<code>scene1.png</code>)
+          </div>
+          <h3>Multi-Agency Scene Staging</h3>
+          <p>Coordinated L.E.O, Fire &amp; E.M.S response.</p>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <div style="background: #191c26; border: 1px dashed #ff6600; border-radius: 10px; height: 180px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 0.85rem; text-align: center; padding: 1rem;">
+            📸 Drop your Fox Mountain run here (<code>touge1.png</code>)
+          </div>
+          <h3>Fox Mountain Touge Meet</h3>
+          <p>Weekend spec showcase and mountain run.</p>
         </div>
       </div>
     </div>
@@ -690,81 +757,164 @@
   </div>
 </div>
 
-<script>
-  const ymcaTrigger = document.getElementById("ymca-trigger");
-  const ymcaModal = document.getElementById("ymca-modal");
-  const ymcaVideo = document.getElementById("ymca-video");
-  const ymcaClose = document.getElementById("ymca-close");
-  const part1Btn = document.getElementById("grog-part1-btn");
-  const part2Btn = document.getElementById("grog-part2-btn");
+  <script>
+    // ==================================================
+    // 1. MANUAL OVERRIDE SWITCHES
+    // Change any value to: "ONLINE", "MAINTENANCE", or "DOWN"
+    // ==================================================
+    const MANUAL_STATUS = {
+      website: "ONLINE",
+      dmv: "ONLINE",
+      roblox: "READY"
+    };
 
-  function switchGrogPart(srcFile, activeBtn, inactiveBtn) {
-    ymcaVideo.pause();
-    ymcaVideo.src = srcFile;
-    ymcaVideo.load();
-    ymcaVideo.play();
-    activeBtn.className = "btn btn-primary";
-    activeBtn.style.border = "none";
-    inactiveBtn.className = "btn btn-secondary";
-    inactiveBtn.style.border = "1px solid #242836";
-  }
+    const MAIN_INVITE_CODE = "Semv2bgQt9";
+    const GUILD_ID = "1567315033011261551";
+    const DISCORD_BASE = "https://" + "discord.com";
 
-  function closeYmca() {
-    ymcaModal.style.display = "none";
-    ymcaVideo.pause();
-    ymcaVideo.currentTime = 0;
-  }
-
-  if (ymcaTrigger && ymcaModal && ymcaVideo && ymcaClose) {
-    ymcaTrigger.addEventListener("click", () => {
-      ymcaModal.style.display = "flex";
-      ymcaVideo.play();
-    });
-    part1Btn.addEventListener("click", () => switchGrogPart("grogtv1.mp4", part1Btn, part2Btn));
-    part2Btn.addEventListener("click", () => switchGrogPart("grogtv2.mp4", part2Btn, part1Btn));
-    ymcaClose.addEventListener("click", closeYmca);
-    ymcaModal.addEventListener("click", (e) => {
-      if (e.target === ymcaModal) closeYmca();
-    });
-  }
-  
-<script>
-  // ==================================================
-  // MANUAL OVERRIDE SWITCHES
-  // Change any value to: "ONLINE", "MAINTENANCE", or "DOWN"
-  // ==================================================
-  const MANUAL_STATUS = {
-    website: "ONLINE",
-    dmv: "ONLINE",
-    roblox: "READY"
-  };
-
-  function applyStatusBadge(elId, state) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (state === "MAINTENANCE") {
-      el.textContent = "● MAINTENANCE";
-      el.style.background = "rgba(241, 196, 15, 0.16)";
-      el.style.color = "#f1c40f";
-      el.style.borderColor = "rgba(241, 196, 15, 0.4)";
-    } else if (state === "DOWN" || state === "OFFLINE") {
-      el.textContent = "● " + state;
-      el.style.background = "rgba(231, 76, 60, 0.16)";
-      el.style.color = "#e74c3c";
-      el.style.borderColor = "rgba(231, 76, 60, 0.4)";
-    } else {
-      el.textContent = "● " + state;
-      el.style.background = "rgba(46, 204, 113, 0.16)";
-      el.style.color = "#2ecc71";
-      el.style.borderColor = "rgba(46, 204, 113, 0.4)";
+    function applyStatusBadge(elId, state) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (state === "MAINTENANCE") {
+        el.textContent = "● MAINTENANCE";
+        el.style.background = "rgba(241, 196, 15, 0.16)";
+        el.style.color = "#f1c40f";
+        el.style.borderColor = "rgba(241, 196, 15, 0.4)";
+      } else if (state === "DOWN" || state === "OFFLINE") {
+        el.textContent = "● " + state;
+        el.style.background = "rgba(231, 76, 60, 0.16)";
+        el.style.color = "#e74c3c";
+        el.style.borderColor = "rgba(231, 76, 60, 0.4)";
+      } else {
+        el.textContent = "● " + state;
+        el.style.background = "rgba(46, 204, 113, 0.16)";
+        el.style.color = "#2ecc71";
+        el.style.borderColor = "rgba(46, 204, 113, 0.4)";
+      }
     }
-  }
 
-  applyStatusBadge("status-website", MANUAL_STATUS.website);
-  applyStatusBadge("status-dmv", MANUAL_STATUS.dmv);
-  applyStatusBadge("status-roblox", MANUAL_STATUS.roblox);
+    applyStatusBadge("status-website", MANUAL_STATUS.website);
+    applyStatusBadge("status-dmv", MANUAL_STATUS.dmv);
+    applyStatusBadge("status-roblox", MANUAL_STATUS.roblox);
 
-  // ... your existing updateLiveDiscord() and banned vehicles code stays right below this ...
+    // ==================================================
+    // 2. SEARCHABLE BANNED VEHICLES LIST
+    // ==================================================
+    const BANNED_VEHICLES = [
+      "All Hypercars / Supercars over $500k (Bugatti, Koenigsegg, Pagani, Rimac)",
+      "Monster Trucks & Lifted Mud Trucks",
+      "Unmarked / Fake Police Cars (Civilians)",
+      "Formula / Track-Only Race Cars",
+      "Oversized Commercial Semi-Trucks (Without Staff Approval)",
+      "All Holiday / Event Joke Vehicles"
+    ];
+
+    const bannedSearch = document.getElementById("banned-search");
+    const bannedList = document.getElementById("banned-list");
+
+    function renderBanned(filter = "") {
+      if (!bannedList) return;
+      bannedList.innerHTML = "";
+      const q = filter.toLowerCase();
+      const filtered = BANNED_VEHICLES.filter(v => v.toLowerCase().includes(q));
+      if (filtered.length === 0) {
+        bannedList.innerHTML = '<span style="color:#9ca3af;font-size:0.9rem;">No banned vehicles matched your search.</span>';
+        return;
+      }
+      filtered.forEach(v => {
+        const tag = document.createElement("span");
+        tag.style.cssText = "background:#191c26;border:1px solid #242836;color:#f3f4f6;padding:6px 12px;border-radius:8px;font-size:0.88rem;";
+        tag.textContent = "🚫 " + v;
+        bannedList.appendChild(tag);
+      });
+    }
+
+    if (bannedSearch) {
+      renderBanned();
+      bannedSearch.addEventListener("input", e => renderBanned(e.target.value));
+    }
+
+    // ==================================================
+    // 3. REAL-TIME DISCORD MEMBER & BOT MONITOR (15s LOOP)
+    // ==================================================
+    function updateLiveDiscord() {
+      fetch(DISCORD_BASE + "/api/v9/invites/" + MAIN_INVITE_CODE + "?with_counts=true")
+        .then(r => r.json())
+        .then(inv => {
+          if (inv.approximate_member_count) {
+            document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+          }
+          if (inv.approximate_presence_count) {
+            document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
+          }
+        })
+        .catch(() => {});
+
+      fetch(DISCORD_BASE + "/api/guilds/" + GUILD_ID + "/widget.json")
+        .then(r => r.json())
+        .then(data => {
+          if (typeof data.presence_count === "number") {
+            document.getElementById("online-members-count").textContent = "● " + data.presence_count;
+          }
+
+          const members = data.members || [];
+          const botOnline = members.some(m => (m.username || "").includes("The Greenville Network"));
+          applyStatusBadge("status-bot", botOnline ? "ONLINE" : "OFFLINE");
+
+          const list = document.getElementById("member-list");
+          list.innerHTML = "";
+          members.slice(0, 15).forEach(m => {
+            const pill = document.createElement("span");
+            pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
+            pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
+            list.appendChild(pill);
+          });
+        })
+        .catch(() => {});
+    }
+
+    updateLiveDiscord();
+    setInterval(updateLiveDiscord, 15000);
+
+    // ==================================================
+    // 4. GROGTV RALLY EASTER EGG MODAL
+    // ==================================================
+    const ymcaTrigger = document.getElementById("ymca-trigger");
+    const ymcaModal = document.getElementById("ymca-modal");
+    const ymcaVideo = document.getElementById("ymca-video");
+    const ymcaClose = document.getElementById("ymca-close");
+    const part1Btn = document.getElementById("grog-part1-btn");
+    const part2Btn = document.getElementById("grog-part2-btn");
+
+    function switchGrogPart(srcFile, activeBtn, inactiveBtn) {
+      ymcaVideo.pause();
+      ymcaVideo.src = srcFile;
+      ymcaVideo.load();
+      ymcaVideo.play();
+      activeBtn.className = "btn btn-primary";
+      activeBtn.style.border = "none";
+      inactiveBtn.className = "btn btn-secondary";
+      inactiveBtn.style.border = "1px solid #242836";
+    }
+
+    function closeYmca() {
+      ymcaModal.style.display = "none";
+      ymcaVideo.pause();
+      ymcaVideo.currentTime = 0;
+    }
+
+    if (ymcaTrigger && ymcaModal && ymcaVideo && ymcaClose) {
+      ymcaTrigger.addEventListener("click", () => {
+        ymcaModal.style.display = "flex";
+        ymcaVideo.play();
+      });
+      part1Btn.addEventListener("click", () => switchGrogPart("grogtv1.mp4", part1Btn, part2Btn));
+      part2Btn.addEventListener("click", () => switchGrogPart("grogtv2.mp4", part2Btn, part1Btn));
+      ymcaClose.addEventListener("click", closeYmca);
+      ymcaModal.addEventListener("click", (e) => {
+        if (e.target === ymcaModal) closeYmca();
+      });
+    }
 </script>
 </body>
 </html>
