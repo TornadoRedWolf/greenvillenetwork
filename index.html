@@ -587,6 +587,44 @@
     </div>
   </section>
 
+  <section id="live-discord">
+    <div class="container">
+      <div class="section-header">
+        <h2>Live Community Status</h2>
+        <p>See who is online right now and jump straight into the conversation.</p>
+      </div>
+      <div class="widget-wrap">
+        <div style="width: 100%; max-width: 480px; background: #13151c; border: 2px solid #ff6600; border-radius: 16px; padding: 1.75rem; box-shadow: 0 0 32px rgba(255, 102, 0, 0.28); text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem;">
+            <div>
+              <strong id="discord-server-name" style="font-size: 1.2rem; color: #ffffff; display: block;">🚗 The Greenville Network</strong>
+              <span style="font-size: 0.82rem; color: #9ca3af;">Official GVRP Community Hub</span>
+            </div>
+            <span style="background: rgba(255, 102, 0, 0.16); color: #ff6600; border: 1px solid rgba(255, 102, 0, 0.4); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">LIVE</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Total Members</div>
+              <div id="total-members-count" style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">13</div>
+            </div>
+            <div style="background: #191c26; border: 1px solid #242836; border-radius: 10px; padding: 0.75rem 1rem;">
+              <div style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase;">Online Now</div>
+              <div id="online-members-count" style="font-size: 1.35rem; font-weight: 800; color: #2ecc71;">● 10</div>
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem;">🟢 Online Members</div>
+          <div id="member-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; color: #9ca3af; font-size: 0.85rem;">
+            Loading online members...
+          </div>
+
+          <a id="widget-join-btn" href="#" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Join The Greenville Network</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="system-status">
     <div class="container">
       <div class="section-header">
@@ -758,10 +796,7 @@
 </div>
 
   <script>
-    // ==================================================
-    // 1. MANUAL OVERRIDE SWITCHES
-    // Change any value to: "ONLINE", "MAINTENANCE", or "DOWN"
-    // ==================================================
+    // 1. MANUAL OVERRIDE SWITCHES ("ONLINE", "MAINTENANCE", or "DOWN")
     const MANUAL_STATUS = {
       website: "ONLINE",
       dmv: "ONLINE",
@@ -771,6 +806,10 @@
     const MAIN_INVITE_CODE = "Semv2bgQt9";
     const GUILD_ID = "1567315033011261551";
     const DISCORD_BASE = "https://" + "discord.com";
+    const INVITE_BASE = "https://" + "discord.gg/";
+
+    const widgetBtn = document.getElementById("widget-join-btn");
+    if (widgetBtn) widgetBtn.href = INVITE_BASE + MAIN_INVITE_CODE;
 
     function applyStatusBadge(elId, state) {
       const el = document.getElementById(elId);
@@ -797,9 +836,7 @@
     applyStatusBadge("status-dmv", MANUAL_STATUS.dmv);
     applyStatusBadge("status-roblox", MANUAL_STATUS.roblox);
 
-    // ==================================================
     // 2. SEARCHABLE BANNED VEHICLES LIST
-    // ==================================================
     const BANNED_VEHICLES = [
       "All Hypercars / Supercars over $500k (Bugatti, Koenigsegg, Pagani, Rimac)",
       "Monster Trucks & Lifted Mud Trucks",
@@ -812,10 +849,10 @@
     const bannedSearch = document.getElementById("banned-search");
     const bannedList = document.getElementById("banned-list");
 
-    function renderBanned(filter = "") {
+    function renderBanned(filter) {
       if (!bannedList) return;
       bannedList.innerHTML = "";
-      const q = filter.toLowerCase();
+      const q = (filter || "").toLowerCase();
       const filtered = BANNED_VEHICLES.filter(v => v.toLowerCase().includes(q));
       if (filtered.length === 0) {
         bannedList.innerHTML = '<span style="color:#9ca3af;font-size:0.9rem;">No banned vehicles matched your search.</span>';
@@ -829,32 +866,29 @@
       });
     }
 
+    renderBanned("");
     if (bannedSearch) {
-      renderBanned();
       bannedSearch.addEventListener("input", e => renderBanned(e.target.value));
     }
 
-    // ==================================================
-    // 3. REAL-TIME DISCORD MEMBER & BOT MONITOR (15s LOOP)
-    // ==================================================
+    // 3. REAL-TIME DISCORD MEMBER & BOT MONITOR
     function updateLiveDiscord() {
       fetch(DISCORD_BASE + "/api/v9/invites/" + MAIN_INVITE_CODE + "?with_counts=true")
         .then(r => r.json())
         .then(inv => {
-          if (inv.approximate_member_count) {
-            document.getElementById("total-members-count").textContent = inv.approximate_member_count;
-          }
-          if (inv.approximate_presence_count) {
-            document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
-          }
+          const totalEl = document.getElementById("total-members-count");
+          const onlineEl = document.getElementById("online-members-count");
+          if (totalEl && inv.approximate_member_count) totalEl.textContent = inv.approximate_member_count;
+          if (onlineEl && inv.approximate_presence_count) onlineEl.textContent = "● " + inv.approximate_presence_count;
         })
         .catch(() => {});
 
       fetch(DISCORD_BASE + "/api/guilds/" + GUILD_ID + "/widget.json")
         .then(r => r.json())
         .then(data => {
-          if (typeof data.presence_count === "number") {
-            document.getElementById("online-members-count").textContent = "● " + data.presence_count;
+          const onlineEl = document.getElementById("online-members-count");
+          if (onlineEl && typeof data.presence_count === "number") {
+            onlineEl.textContent = "● " + data.presence_count;
           }
 
           const members = data.members || [];
@@ -862,6 +896,7 @@
           applyStatusBadge("status-bot", botOnline ? "ONLINE" : "OFFLINE");
 
           const list = document.getElementById("member-list");
+          if (!list) return;
           list.innerHTML = "";
           members.slice(0, 15).forEach(m => {
             const pill = document.createElement("span");
@@ -869,16 +904,24 @@
             pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
             list.appendChild(pill);
           });
+
+          const extraCount = (data.presence_count || 0) - Math.min(members.length, 15);
+          if (extraCount > 0) {
+            const more = document.createElement("span");
+            more.style.cssText = "display:inline-flex;align-items:center;background:rgba(255,102,0,0.16);border:1px solid rgba(255,102,0,0.4);padding:4px 10px;border-radius:999px;font-size:0.8rem;font-weight:700;color:#ff6600;";
+            more.textContent = `+ ${extraCount} more online`;
+            list.appendChild(more);
+          }
         })
-        .catch(() => {});
+        .catch(() => {
+          applyStatusBadge("status-bot", "OFFLINE");
+        });
     }
 
     updateLiveDiscord();
     setInterval(updateLiveDiscord, 15000);
 
-    // ==================================================
     // 4. GROGTV RALLY EASTER EGG MODAL
-    // ==================================================
     const ymcaTrigger = document.getElementById("ymca-trigger");
     const ymcaModal = document.getElementById("ymca-modal");
     const ymcaVideo = document.getElementById("ymca-video");
@@ -915,6 +958,6 @@
         if (e.target === ymcaModal) closeYmca();
       });
     }
-</script>
+  </script>
 </body>
 </html>
