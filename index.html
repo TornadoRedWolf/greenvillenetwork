@@ -781,8 +781,16 @@
           }
 
           const members = data.members || [];
-          const botOnline = members.some(m => (m.username || "").includes("The Greenville Network"));
-          applyStatusBadge("status-bot", botOnline ? "ONLINE" : "OFFLINE");
+          const botUser = members.find(m => (m.username || "").toLowerCase().includes("greenville network"));
+          if (botUser) {
+            if (botUser.status === "dnd") {
+              applyStatusBadge("status-bot", "MAINTENANCE");
+            } else {
+              applyStatusBadge("status-bot", "ONLINE");
+            }
+          } else if (members.length > 0) {
+            applyStatusBadge("status-bot", "OFFLINE");
+          }
 
           const list = document.getElementById("member-list");
           if (!list) return;
