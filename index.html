@@ -688,7 +688,6 @@
   // 1. MANUAL OVERRIDE SWITCHES ("ONLINE", "MAINTENANCE", or "DOWN")
   const MANUAL_STATUS = {
     website: "ONLINE",
-    bot: "ONLINE",
     dmv: "ONLINE",
     roblox: "READY"
   };
@@ -719,7 +718,6 @@
   }
 
   applyStatusBadge("status-website", MANUAL_STATUS.website);
-  applyStatusBadge("status-bot", MANUAL_STATUS.bot);
   applyStatusBadge("status-dmv", MANUAL_STATUS.dmv);
   applyStatusBadge("status-roblox", MANUAL_STATUS.roblox);
 
@@ -782,8 +780,8 @@
         const botUser = members.find(m => (m.username || "").toLowerCase().includes("greenville network"));
         if (botUser) {
           applyStatusBadge("status-bot", botUser.status === "dnd" ? "MAINTENANCE" : "ONLINE");
-        } else {
-          applyStatusBadge("status-bot", MANUAL_STATUS.bot || "ONLINE");
+        } else if (members.length > 0) {
+          applyStatusBadge("status-bot", "OFFLINE");
         }
 
         const list = document.getElementById("member-list");
@@ -804,9 +802,7 @@
           list.appendChild(more);
         }
       })
-      .catch(() => {
-        applyStatusBadge("status-bot", MANUAL_STATUS.bot || "ONLINE");
-      });
+      .catch(() => {});
   }
 
   updateLiveDiscord();
