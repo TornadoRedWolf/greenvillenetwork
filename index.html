@@ -537,30 +537,39 @@
   </footer>
 
   <script>
-    fetch("https://discord.com/api/v9/invites/Semv2bgQt9?with_counts=true")
-      .then(r => r.json())
-      .then(inv => {
-        if (inv.approximate_member_count) document.getElementById("total-members-count").textContent = inv.approximate_member_count;
-        if (inv.approximate_presence_count) document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
-      })
-      .catch(() => {});
+    function updateLiveDiscord() {
+      fetch("https://discord.com/api/guilds/1567315033011261551/widget.json" + Date.now())
+        .then(r => r.json())
+        .then(inv => {
+          if (inv.approximate_member_count) {
+            document.getElementById("total-members-count").textContent = inv.approximate_member_count;
+          }
+          if (inv.approximate_presence_count) {
+            document.getElementById("online-members-count").textContent = "● " + inv.approximate_presence_count;
+          }
+        })
+        .catch(() => {});
 
-    fetch("https://discord.com/api/guilds/1567315033011261551/widget.json")
-      .then(r => r.json())
-      .then(data => {
-        if (typeof data.presence_count === "number") document.getElementById("online-members-count").textContent = "● " + data.presence_count;
-        const list = document.getElementById("member-list");
-        list.innerHTML = "";
-        (data.members || []).slice(0, 15).forEach(m => {
-          const pill = document.createElement("span");
-          pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
-          pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
-          list.appendChild(pill);
-        });
-      })
-      .catch(() => {
-        document.getElementById("member-list").textContent = "Active daily GVRP sessions — click below to join!";
-      });
+      fetch("https://discord.com" + Date.now())
+        .then(r => r.json())
+        .then(data => {
+          if (typeof data.presence_count === "number") {
+            document.getElementById("online-members-count").textContent = "● " + data.presence_count;
+          }
+          const list = document.getElementById("member-list");
+          list.innerHTML = "";
+          (data.members || []).slice(0, 15).forEach(m => {
+            const pill = document.createElement("span");
+            pill.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:#191c26;border:1px solid #242836;padding:4px 10px;border-radius:999px;font-size:0.8rem;color:#f3f4f6;";
+            pill.innerHTML = `<img src="${m.avatar_url}" style="width:18px;height:18px;border-radius:50%;">${m.username}`;
+            list.appendChild(pill);
+          });
+        })
+        .catch(() => {});
+    }
+
+    updateLiveDiscord();
+    setInterval(updateLiveDiscord, 15000);
   </script>
 
 <!-- Secret GrogTV Rally Easter Egg Modal -->
