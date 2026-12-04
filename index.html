@@ -536,9 +536,11 @@
     <p style="margin-top: 0.75rem; font-size: 0.8rem;">Not affiliated with Roblox Corporation, Greenville, Wisconsin developers or Milk74180.</p>
   </footer>
 
-  <script>
+<script>
   function updateLiveDiscord() {
-    fetch("https://discord.com", { cache: "no-store" })
+    const base = "https://" + "discord.com";
+
+    fetch(base + "/api/v9/invites/Semv2bgQt9?with_counts=true")
       .then(r => r.json())
       .then(inv => {
         if (inv.approximate_member_count) {
@@ -550,7 +552,7 @@
       })
       .catch(() => {});
 
-    fetch("https://discord.com", { cache: "no-store" })
+    fetch(base + "/api/guilds/1567315033011261551/widget.json")
       .then(r => r.json())
       .then(data => {
         if (typeof data.presence_count === "number") {
